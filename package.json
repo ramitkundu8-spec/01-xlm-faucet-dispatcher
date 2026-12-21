@@ -1,6 +1,6 @@
 {
   "name": "xlm-faucet-dispatcher",
-  "version": "0.1.0-incomplete",
+  "version": "1.0.0",
   "description": "Rate-limited Stellar Testnet Friendbot faucet API",
   "main": "server.js",
   "scripts": {
