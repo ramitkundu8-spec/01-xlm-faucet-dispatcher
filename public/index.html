@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01. XLM Faucet Dispatcher</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 24px auto; padding: 0 16px; background: #f8fafc; color: #0f172a; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    input, button, textarea, select { padding: 8px 10px; margin: 4px 0; border-radius: 6px; border: 1px solid #94a3b8; font-size: 14px; }
+    input, textarea, select { width: 100%; box-sizing: border-box; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12px; }
+    .warn { background: #fef3c7; border-left: 4px solid #d97706; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <h1>01. XLM Faucet Dispatcher</h1>
+  <p>Request Stellar Testnet XLM via Friendbot with cooldown tracking.</p>
+  <div class="warn">This project is intentionally incomplete. Check <code>README.md</code> for the open tasks.</div>
+  <div class="card"><input id="addr" placeholder="G... Stellar public key" /><button onclick="fund()">Fund Account</button><pre id="out">Waiting...</pre></div>
+  <script>async function fund(){ const r = await fetch('/api/fund',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({publicKey:document.getElementById('addr').value.trim()})}); document.getElementById('out').textContent = JSON.stringify(await r.json(),null,2); }</script>
+</body>
+</html>
